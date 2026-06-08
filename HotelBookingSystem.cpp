@@ -112,14 +112,14 @@ public:
     void setRoomNumber(int r)              { roomNumber    = r; }
 
     void display() const override {
-        cout << "  ┌─ CUSTOMER ──────────────────────────────\n"
-             << "  │ Name    : " << name          << "\n"
-             << "  │ ID      : " << id            << "\n"
-             << "  │ CNIC    : " << cnic          << "\n"
-             << "  │ Location: " << location      << "\n"
-             << "  │ Payment : " << paymentMethod << "\n"
-             << "  │ Room    : " << (roomNumber == -1 ? "None" : to_string(roomNumber)) << "\n"
-             << "  └─────────────────────────────────────────\n";
+        cout << "  +-- CUSTOMER -----------------------------+\n"
+             << "  | Name    : " << name          << "\n"
+             << "  | ID      : " << id            << "\n"
+             << "  | CNIC    : " << cnic          << "\n"
+             << "  | Location: " << location      << "\n"
+             << "  | Payment : " << paymentMethod << "\n"
+             << "  | Room    : " << (roomNumber == -1 ? "None" : to_string(roomNumber)) << "\n"
+             << "  +-----------------------------------------+\n";
     }
 };
 
@@ -140,12 +140,12 @@ public:
     void   setEmployeeId(const string& e) { employeeId = e; }
 
     void display() const override {
-        cout << "  ┌─ STAFF ─────────────────────────────────\n"
-             << "  │ Name       : " << name       << "\n"
-             << "  │ ID         : " << id         << "\n"
-             << "  │ Position   : " << position   << "\n"
-             << "  │ Employee ID: " << employeeId << "\n"
-             << "  └─────────────────────────────────────────\n";
+        cout << "  +-- STAFF --------------------------------+\n"
+             << "  | Name       : " << name       << "\n"
+             << "  | ID         : " << id         << "\n"
+             << "  | Position   : " << position   << "\n"
+             << "  | Employee ID: " << employeeId << "\n"
+             << "  +-----------------------------------------+\n";
     }
 };
 
@@ -327,15 +327,15 @@ public:
                                  [](const Room& r){ return !r.isAvailable(); });
         int available = total - booked;
 
-        cout << "\n  ╔══════════════════════════════════════╗\n"
-             << "  ║        DAILY HOTEL REPORT            ║\n"
-             << "  ╠══════════════════════════════════════╣\n"
-             << "  ║ Total Rooms     : " << setw(5) << total     << "              ║\n"
-             << "  ║ Booked Rooms    : " << setw(5) << booked    << "              ║\n"
-             << "  ║ Available Rooms : " << setw(5) << available << "              ║\n"
-             << "  ║ Customers Today : " << setw(5) << customersToday << "              ║\n"
-             << "  ║ Staff on Record : " << setw(5) << staffList.size() << "              ║\n"
-             << "  ╚══════════════════════════════════════╝\n";
+        cout << "\n  +======================================+\n"
+             << "  |        DAILY HOTEL REPORT            |\n"
+             << "  +======================================+\n"
+             << "  | Total Rooms     : " << setw(5) << total     << "              |\n"
+             << "  | Booked Rooms    : " << setw(5) << booked    << "              |\n"
+             << "  | Available Rooms : " << setw(5) << available << "              |\n"
+             << "  | Customers Today : " << setw(5) << customersToday << "              |\n"
+             << "  | Staff on Record : " << setw(5) << staffList.size() << "              |\n"
+             << "  +======================================+\n";
     }
 
     void displayAllPersons() const {
@@ -351,14 +351,14 @@ public:
 
 void customerMenu(Hotel& hotel) {
     while (true) {
-        cout << "\n  ╔══════════════════════════╗\n"
-             << "  ║   CUSTOMER MENU          ║\n"
-             << "  ╠══════════════════════════╣\n"
-             << "  ║ 1. View Available Rooms  ║\n"
-             << "  ║ 2. Book a Room           ║\n"
-             << "  ║ 3. Checkout              ║\n"
-             << "  ║ 0. Back                  ║\n"
-             << "  ╚══════════════════════════╝\n";
+        cout << "\n  +--------------------------+\n"
+             << "  |   CUSTOMER MENU          |\n"
+             << "  +--------------------------+\n"
+             << "  | 1. View Available Rooms  |\n"
+             << "  | 2. Book a Room           |\n"
+             << "  | 3. Checkout              |\n"
+             << "  | 0. Back                  |\n"
+             << "  +--------------------------+\n";
 
         int choice = readInt("  Choice: ");
         if (choice == 0) break;
@@ -385,17 +385,17 @@ void customerMenu(Hotel& hotel) {
 
 void staffMenu(Hotel& hotel) {
     while (true) {
-        cout << "\n  ╔════════════════════════════════╗\n"
-             << "  ║   STAFF MENU                   ║\n"
-             << "  ╠════════════════════════════════╣\n"
-             << "  ║ 1. View All Rooms               ║\n"
-             << "  ║ 2. View All Customers           ║\n"
-             << "  ║ 3. View All Staff               ║\n"
-             << "  ║ 4. Add Staff Member             ║\n"
-             << "  ║ 5. Generate Daily Report        ║\n"
-             << "  ║ 6. View All Persons             ║\n"
-             << "  ║ 0. Back                         ║\n"
-             << "  ╚════════════════════════════════╝\n";
+        cout << "\n  +--------------------------------+\n"
+             << "  |   STAFF MENU                   |\n"
+             << "  +--------------------------------+\n"
+             << "  | 1. View All Rooms              |\n"
+             << "  | 2. View All Customers          |\n"
+             << "  | 3. View All Staff              |\n"
+             << "  | 4. Add Staff Member            |\n"
+             << "  | 5. Generate Daily Report       |\n"
+             << "  | 6. View All Persons            |\n"
+             << "  | 0. Back                        |\n"
+             << "  +--------------------------------+\n";
 
         int choice = readInt("  Choice: ");
         if (choice == 0) break;
@@ -420,21 +420,21 @@ void staffMenu(Hotel& hotel) {
 }
 
 int main() {
-    cout << "  ╔══════════════════════════════════════════╗\n"
-         << "  ║   PAK-AUSTRIA FACHHOCHSCHULE             ║\n"
-         << "  ║   Hotel Booking & Management System      ║\n"
-         << "  ╚══════════════════════════════════════════╝\n";
+    cout << "  +------------------------------------------+\n"
+         << "  |   PAK-AUSTRIA FACHHOCHSCHULE             |\n"
+         << "  |   Hotel Booking & Management System      |\n"
+         << "  +------------------------------------------+\n";
 
     Hotel hotel("hotel_data.txt");
 
     while (true) {
-        cout << "\n  ╔══════════════════════╗\n"
-             << "  ║   LOGIN              ║\n"
-             << "  ╠══════════════════════╣\n"
-             << "  ║ 1. Customer          ║\n"
-             << "  ║ 2. Staff             ║\n"
-             << "  ║ 0. Exit              ║\n"
-             << "  ╚══════════════════════╝\n";
+        cout << "\n  +----------------------+\n"
+             << "  |   LOGIN              |\n"
+             << "  +----------------------+\n"
+             << "  | 1. Customer          |\n"
+             << "  | 2. Staff             |\n"
+             << "  | 0. Exit              |\n"
+             << "  +----------------------+\n";
 
         int role = readInt("  Select Role: ");
         if (role == 0) { cout << "  Goodbye!\n"; break; }
